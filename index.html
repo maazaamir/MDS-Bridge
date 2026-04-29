@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MDS© Studio | Premium UI Downloads</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
     <style>
         :root { --primary: #007bff; --bg: #050505; }
         body { 
@@ -11,48 +12,61 @@
             display: flex; flex-direction: column; align-items: center; justify-content: center; 
             min-height: 100vh; margin: 0; overflow: hidden;
         }
-        /* Cinematic Glow Background */
         body::before {
-            content: ""; position: absolute; width: 300px; height: 300px; 
-            background: var(--primary); filter: blur(150px); opacity: 0.15; z-index: -1; top: 20%;
+            content: ""; position: absolute; width: 350px; height: 350px; 
+            background: var(--primary); filter: blur(150px); opacity: 0.12; z-index: -1; top: 15%;
         }
-        .container { width: 90%; max-width: 380px; text-align: center; z-index: 1; }
-        .logo { font-weight: 800; font-size: 28px; margin-bottom: 8px; letter-spacing: -1px; }
+        /* Visible by default to prevent script issues */
+        .container { width: 90%; max-width: 380px; text-align: center; z-index: 1; opacity: 1; } 
+        
+        .logo { font-weight: 800; font-size: 32px; margin-bottom: 8px; letter-spacing: -1px; }
         .highlight { color: var(--primary); text-shadow: 0 0 20px rgba(0, 123, 255, 0.5); }
         p { color: #888; font-size: 14px; margin-bottom: 30px; }
         
-        /* Glassmorphism Buttons */
         .btn { 
             display: block; background: rgba(255, 255, 255, 0.03); 
             border: 1px solid rgba(255, 255, 255, 0.08);
             color: #eee; padding: 16px; margin: 12px 0; text-decoration: none; 
             border-radius: 16px; backdrop-filter: blur(12px); 
-            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-            font-weight: 500; font-size: 15px; position: relative; overflow: hidden;
+            transition: transform 0.3s ease, background 0.3s ease;
+            font-weight: 500; font-size: 15px;
         }
         .btn:hover { 
             background: rgba(255, 255, 255, 0.07); border-color: var(--primary);
-            color: white; transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            color: white; transform: translateY(-3px);
         }
         .btn-main { background: var(--primary); border: none; color: white; font-weight: 600; }
-        .btn-main:hover { background: #0062cc; color: white; }
-        
-        .footer { margin-top: 40px; font-size: 12px; color: #444; letter-spacing: 1px; text-transform: uppercase; }
+        .footer { margin-top: 40px; font-size: 11px; color: #333; letter-spacing: 2px; text-transform: uppercase; }
     </style>
 </head>
 <body>
     <div class="container">
         <div class="logo">MDS<span class="highlight">©</span> STUDIO</div>
-        <p>Premium Frontend & Motion Design Source Code</p>
+        <p>Premium Frontend & Motion Design</p>
         
-        <a href="https://www.profitablecpmratenetwork.com/hsghhnn8x?key=da09137873b1e13867c6beca34a58a05" class="btn btn-main">🚀 Download AI SaaS Template</a>
-        
-        <a href="https://www.profitablecpmratenetwork.com/hsghhnn8x?key=da09137873b1e13867c6beca34a58a05" class="btn">🎬 Get Netflix Clone Code (Free)</a>
-        
-        <a href="https://github.com/maazaamir" class="btn">💻 Follow on GitHub</a>
-        <a href="https://maazaamir.github.io" class="btn">🌐 Portfolio Website</a>
+        <a href="https://www.profitablecpmratenetwork.com/hsghhnn8x?key=da09137873b1e13867c6beca34a58a05" class="btn btn-main animate-btn">🚀 Download AI SaaS Template</a>
+        <a href="https://www.profitablecpmratenetwork.com/hsghhnn8x?key=da09137873b1e13867c6beca34a58a05" class="btn animate-btn">🎬 Get Netflix Clone Code (Free)</a>
+        <a href="https://maazaamir.github.io/MaazPortfolio/" target="_blank" class="btn animate-btn">🌐 Portfolio Website</a>
+        <a href="https://github.com/maazaamir" target="_blank" class="btn animate-btn">💻 Follow on GitHub</a>
 
         <div class="footer">Built for the future of UI</div>
     </div>
+
+    <script>
+        // Use a simple check: if GSAP exists, run it. If not, page stays visible.
+        window.onload = function() {
+            if (window.gsap) {
+                gsap.from(".container", { duration: 1, opacity: 0, y: 20, ease: "power3.out" });
+                gsap.from(".animate-btn", { 
+                    duration: 0.8, 
+                    y: 20, 
+                    opacity: 0, 
+                    stagger: 0.1, 
+                    delay: 0.5,
+                    ease: "power2.out" 
+                });
+            }
+        };
+    </script>
 </body>
 </html>
